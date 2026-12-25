@@ -1,0 +1,21 @@
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+
+# Generated vector stores
+data/processed/
+*.faiss
+
+# Generated experiment artifacts

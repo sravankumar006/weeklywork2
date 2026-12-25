@@ -1,0 +1,222 @@
+[
+  {
+    "chunk_id": 0,
+    "text": "# Retrieval-Augmented Generation Overview Retrieval-Augmented Generation, or RAG, combines a language model with an external knowledge source.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 0,
+      "chunking_strategy": "semantic",
+      "semantic_group": 0
+    }
+  },
+  {
+    "chunk_id": 1,
+    "text": " language model with an external knowledge source.Instead of relying only on what the model memorised during training, the system first fetches relevant passages and then asks the model to answer using them.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 1,
+      "chunking_strategy": "semantic",
+      "semantic_group": 1
+    }
+  },
+  {
+    "chunk_id": 2,
+    "text": "ages and then asks the model to answer using them.This reduces hallucinations and lets answers stay current without retraining.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 2,
+      "chunking_strategy": "semantic",
+      "semantic_group": 2
+    }
+  },
+  {
+    "chunk_id": 3,
+    "text": " and lets answers stay current without retraining.It also makes it possible to cite the exact documents behind each claim.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 3,
+      "chunking_strategy": "semantic",
+      "semantic_group": 3
+    }
+  },
+  {
+    "chunk_id": 4,
+    "text": "ble to cite the exact documents behind each claim.## Chunking strategies Fixed-size chunking splits text every N characters regardless of meaning.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 4,
+      "chunking_strategy": "semantic",
+      "semantic_group": 4
+    }
+  },
+  {
+    "chunk_id": 5,
+    "text": "its text every N characters regardless of meaning.It is simple but often cuts ideas in half.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 5,
+      "chunking_strategy": "semantic",
+      "semantic_group": 5
+    }
+  },
+  {
+    "chunk_id": 6,
+    "text": "It is simple but often cuts ideas in half.Semantic chunking instead embeds each sentence and measures how similar neighbouring sentences are.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 6,
+      "chunking_strategy": "semantic",
+      "semantic_group": 6
+    }
+  },
+  {
+    "chunk_id": 7,
+    "text": "d measures how similar neighbouring sentences are.When the similarity drops sharply, the topic has probably changed, so a new chunk begins there.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 7,
+      "chunking_strategy": "semantic",
+      "semantic_group": 7
+    }
+  },
+  {
+    "chunk_id": 8,
+    "text": "has probably changed, so a new chunk begins there.The result is chunks that each cover a coherent topic, which improves retrieval precision.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 8,
+      "chunking_strategy": "semantic",
+      "semantic_group": 8
+    }
+  },
+  {
+    "chunk_id": 9,
+    "text": "oherent topic, which improves retrieval precision.## Vector search with FAISS FAISS is a library from Meta for efficient similarity search over dense vectors. A flat inner-product index performs exact search and works well up to hundreds of thousands of vectors. For millions of vectors, approximate indexes such as IVF or HNSW trade a little accuracy for large speedups.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 9,
+      "chunking_strategy": "semantic",
+      "semantic_group": 9
+    }
+  },
+  {
+    "chunk_id": 10,
+    "text": "r HNSW trade a little accuracy for large speedups.FAISS indexes can be written to disk and loaded again, which lets an application keep its knowledge base between restarts.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 10,
+      "chunking_strategy": "semantic",
+      "semantic_group": 10
+    }
+  },
+  {
+    "chunk_id": 11,
+    "text": "lication keep its knowledge base between restarts.## Hybrid retrieval",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 11,
+      "chunking_strategy": "semantic",
+      "semantic_group": 11
+    }
+  },
+  {
+    "chunk_id": 12,
+    "text": "## Hybrid retrievalDense embeddings capture meaning but can miss exact identifiers such as error codes, product names, or rare acronyms.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 12,
+      "chunking_strategy": "semantic",
+      "semantic_group": 12
+    }
+  },
+  {
+    "chunk_id": 13,
+    "text": "h as error codes, product names, or rare acronyms.BM25 is a classic keyword-ranking function that excels at exactly those cases.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 13,
+      "chunking_strategy": "semantic",
+      "semantic_group": 13
+    }
+  },
+  {
+    "chunk_id": 14,
+    "text": "nking function that excels at exactly those cases.Hybrid retrieval runs both searches and merges the rankings. Reciprocal Rank Fusion is a popular merging method because it only needs ranks, not comparable scores.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 14,
+      "chunking_strategy": "semantic",
+      "semantic_group": 14
+    }
+  },
+  {
+    "chunk_id": 15,
+    "text": "ecause it only needs ranks, not comparable scores.A query like \"error E-4021\" benefits from BM25, while \"why does the service keep restarting\" benefits from dense search.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 15,
+      "chunking_strategy": "semantic",
+      "semantic_group": 15
+    }
+  },
+  {
+    "chunk_id": 16,
+    "text": "rvice keep restarting\" benefits from dense search.## Evaluation",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 16,
+      "chunking_strategy": "semantic",
+      "semantic_group": 16
+    }
+  },
+  {
+    "chunk_id": 17,
+    "text": "## EvaluationGood RAG systems are evaluated on both retrieval and generation.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 17,
+      "chunking_strategy": "semantic",
+      "semantic_group": 17
+    }
+  },
+  {
+    "chunk_id": 18,
+    "text": "ms are evaluated on both retrieval and generation.Retrieval quality is measured with recall at K and mean reciprocal rank.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 18,
+      "chunking_strategy": "semantic",
+      "semantic_group": 18
+    }
+  },
+  {
+    "chunk_id": 19,
+    "text": "easured with recall at K and mean reciprocal rank.Answer quality is judged for faithfulness to the retrieved context and relevance to the question.",
+    "metadata": {
+      "source": "rag_overview.md",
+      "file_type": "md",
+      "chunk_id": 19,
+      "chunking_strategy": "semantic",
+      "semantic_group": 19
+    }
+  }
+]

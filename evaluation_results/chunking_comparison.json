@@ -1,0 +1,42 @@
+{
+  "fixed_size": {
+    "num_chunks": 5,
+    "avg_chunk_length": 456.6,
+    "min_chunk_length": 284,
+    "max_chunk_length": 500,
+    "total_vectors": 5,
+    "ingestion_time_ms": 4590.23
+  },
+  "recursive": {
+    "num_chunks": 5,
+    "avg_chunk_length": 446.0,
+    "min_chunk_length": 285,
+    "max_chunk_length": 500,
+    "total_vectors": 5,
+    "ingestion_time_ms": 2138.97
+  },
+  "token_based": {
+    "num_chunks": 4,
+    "avg_chunk_length": 590.5,
+    "min_chunk_length": 395,
+    "max_chunk_length": 689,
+    "total_vectors": 4,
+    "ingestion_time_ms": 2404.21
+  },
+  "markdown": {
+    "num_chunks": 6,
+    "avg_chunk_length": 354.33,
+    "min_chunk_length": 52,
+    "max_chunk_length": 500,
+    "total_vectors": 6,
+    "ingestion_time_ms": 2220.81
+  },
+  "semantic": {
+    "num_chunks": 20,
+    "avg_chunk_length": 146.5,
+    "min_chunk_length": 63,
+    "max_chunk_length": 371,
+    "total_vectors": 20,
+    "ingestion_time_ms": 6954.62
+  }
+}

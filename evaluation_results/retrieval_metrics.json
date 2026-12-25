@@ -1,0 +1,32 @@
+{
+  "fixed_size": {
+    "total_queries": 3,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "total_chunks": 5
+  },
+  "recursive": {
+    "total_queries": 3,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "total_chunks": 5
+  },
+  "token_based": {
+    "total_queries": 3,
+    "recall_at_3": 1.0,
+    "mrr": 0.8333,
+    "total_chunks": 4
+  },
+  "markdown": {
+    "total_queries": 3,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "total_chunks": 6
+  },
+  "semantic": {
+    "total_queries": 3,
+    "recall_at_3": 0.6667,
+    "mrr": 0.6667,
+    "total_chunks": 20
+  }
+}

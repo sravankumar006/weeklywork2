@@ -1,0 +1,9 @@
+
+tiktoken==0.14.0
+markdown-it-py==4.3.0
+pypdf==7.4.0
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+pytest==9.2.0
+rank-bm25
+rank-bm25
