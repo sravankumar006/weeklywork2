@@ -1,20 +1,25 @@
-# Week 01: RAG Data Ingestion Pipeline
+# Week 2: Data Retrieval Pipeline
 
-Modular RAG data ingestion pipeline implementing and comparing five chunking strategies over `data/raw/rag_overview.md`, backed by `sentence-transformers` (`all-MiniLM-L6-v2`) embeddings and a FAISS `IndexFlatIP` vector store.
+A modular retrieval pipeline built on top of the Week 1 RAG ingestion project (`document_loader`, `preprocessing`, `chunking`, `embeddings`, and `vector_store`). It implements and benchmarks three retrieval strategies—**Dense (FAISS)**, **Sparse (BM25)**, and **Hybrid (Reciprocal Rank Fusion)**—using Recall@K and Mean Reciprocal Rank (MRR).
 
-## Chunking Comparison Results
+## Retrieval Modes
 
-| Strategy | Chunks | Avg Length (chars) | Ingestion Time (ms) | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| `fixed_size` | 5 | 456.60 | 4590.23 | Baseline character slicing with overlap |
-| `recursive` | 5 | 446.00 | 2138.97 | Fastest run; respects paragraph and sentence breaks |
-| `token_based` | 4 | 590.50 | 2404.21 | Fewest, largest chunks via `tiktoken` (`cl100k_base`) |
-| `markdown` | 6 | 354.33 | 2220.81 | Splits along headings and preserves section metadata |
-| `semantic` | 20 | 146.50 | 6954.62 | Loads embedding model twice; finest topical splits |
+* **Dense (`dense`)**: Embeds the query with `Embedder` (`all-MiniLM-L6-v2`) and performs vector similarity search using `FAISSVectorStore`. Captures semantic meaning across paraphrases.
+* **Sparse (`sparse`)**: Uses `BM25Okapi` over lowercased, whitespace-tokenized chunks. Excels at exact keyword and identifier matching.
+* **Hybrid (`hybrid`)**: Retrieves the top `candidate_k` results from both dense and sparse search and merges them with **Reciprocal Rank Fusion (RRF)**:
+  $$\text{score}(d) = \sum_{r \in \{\text{dense}, \text{sparse}\}} \frac{1}{k + \text{rank}_r(d)}$$
+  where `k = 60` by default.
+
+## Key Files
+
+* `src/retrieval/hybrid_retriever.py` — `HybridRetriever` class supporting `dense`, `sparse`, and `hybrid` search modes, wired directly into `Embedder` and `FAISSVectorStore`.
+* `src/retrieval/evaluate.py` — `recall_at_k`, `mrr`, and `evaluate_retriever` utilities for benchmarking retrieval quality.
+* `run_retrieval.py` — Automatically rebuilds the local FAISS index from `vector_db/index_recursive_meta.json` if the binary `.faiss` file is missing, then prints side-by-side results for all three modes.
+* `run_eval.py` — Runs Recall@3 and MRR benchmarks across four targeted queries covering the chunks in `index_recursive`.
 
 ## Setup & Usage
 
+Install dependencies:
+
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
